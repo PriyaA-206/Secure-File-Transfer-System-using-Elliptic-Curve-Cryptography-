@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Download File</title>
+</head>
+<body>
+
+<h2>Download and Decrypt File</h2>
+
+<label>File ID:</label>
+<input id="file_id"><br><br>
+
+<label>Receiver ID:</label>
+<input id="receiver_id"><br><br>
+
+<label>Password:</label>
+<input type="password" id="password"><br><br>
+
+<button onclick="download()">Download</button>
+
+<pre id="result"></pre>
+
+<script>
+async function download() {
+
+    const res = await fetch(`/file/download/${document.getElementById("file_id").value}`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            receiver_id: document.getElementById("receiver_id").value,
+            password: document.getElementById("password").value
+        })
+    });
+
+    let data = await res.json();
+    document.getElementById("result").textContent = JSON.stringify(data,null,2);
+}
+</script>
+
+</body>
+</html>

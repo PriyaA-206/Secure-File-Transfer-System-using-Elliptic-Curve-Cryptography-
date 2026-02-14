@@ -1,0 +1,128 @@
+1) core table = task table 
+
+2) parent table can have all the features of the child table .
+
+2) table = incident,problem, change tables (child tables).
+
+3) sys_db_object = stores all the tables.
+  
+
+15/12/25
+
+
+---> Normal are process oriented.
+
+---> To access the records in another table we use reference.
+
+---> sys_ui_policy 
+
+---> Triggering condition 
+
+---> Mandatory ,visible and read only is used in the UI policy.
+
+---> client side
+      i) UI policy 
+      ii) UI policy action 
+
+---> Insert =insert the record 
+
+---> Insert and stay = insert the record and stay in the same page
+ 
+---> There are tottaly 4 client scrpits
+      i)on change
+      ii)on cell edit
+      iii)on submit
+      iv)on load
+
+---> wildcards
+
+---> star = contain  
+ 
+---> Bread crumbs
+ 
+---> sys id of a new record is 1
+
+
+
+16/12/25
+
+
+---> user criteria, user role, user preference 
+
+--->server side = business rules
+
+---> Business rules are of 4 types 
+      a)before
+      b)after
+      c)async(asynchronus)
+      d)display
+
+---> before is used to set a value and after is used to perform a action.
+
+---> before means  before imapct on the database and after means the after the impact on the database.
+
+---> display is used to show server side database at the client side and async is used to perform an integration. 
+ 
+---> ss rules (business rules). Business rules are available in the system definitions.
+
+---> Insert, update, delete, and query are displayed when we select the before option. But the display does not have any of these options.
+ 
+---> display business rule is used for the ajax calls. (g_scratchpad) can be used in the display which is not available in other three options.
+
+---> order specifies the speed to run. Previous can be accessible to async.
+ 
+---> Script includes available in the system definition. Script includes means a piece of java code which can be reused.
+
+---> Script includes consists of 
+      a)class ( consists of one method )
+      b)class less( consists of multiple methods )
+
+---> We can call it in 3 ways. They are display business rule, client script and reference qualifier
+    
+---> To create the ajax calls we use the script includes.
+
+---> Background script 
+
+---> Glide record 
+
+--->dot walking = accessing the attributes  
+
+
+17/12/25
+
+
+---> before 
+
+---> Incident = reporting an issue
+ 
+---> Request = asking for some product or service
+
+--->catalog (sc_catalog)
+     ->mutliple catagories (sc_category)
+                 ->items (sc_cat_item)
+
+---> Request ,requested items and task 
+
+---> sc_req_item is the table name of requested item 
+
+---> Maintain item 
+
+---> sc cat item
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

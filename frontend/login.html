@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+<body>
+
+<h2>User Login</h2>
+
+<label>Username:</label>
+<input id="username"><br><br>
+
+<label>Password:</label>
+<input id="password" type="password"><br><br>
+
+<button onclick="login()">Login</button>
+
+<script>
+async function login() {
+    const res = await fetch("/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            username: document.getElementById("username").value,
+            password: document.getElementById("password").value
+        })
+    });
+
+    const data = await res.json();
+    localStorage.setItem("user_id", data.user_id); // store session
+
+    alert(JSON.stringify(data));
+}
+</script>
+
+</body>
+</html>

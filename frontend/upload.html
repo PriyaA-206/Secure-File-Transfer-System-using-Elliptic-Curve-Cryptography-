@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload File</title>
+</head>
+<body>
+
+<h2>Upload and Encrypt File</h2>
+
+<label>Sender ID:</label>
+<input id="sender_id" type="number"><br><br>
+
+<label>Receiver ID:</label>
+<input id="receiver_id" type="number"><br><br>
+
+<label>Password:</label>
+<input id="password" type="password"><br><br>
+
+<label>Select File:</label>
+<input id="file" type="file"><br><br>
+
+<button onclick="upload()">Upload</button>
+
+<script>
+async function upload() {
+
+    let form = new FormData();
+
+    form.append("sender_id", document.getElementById("sender_id").value);
+    form.append("receiver_id", document.getElementById("receiver_id").value);
+    form.append("password", document.getElementById("password").value);
+    form.append("file", document.getElementById("file").files[0]);
+
+    const res = await fetch("/file/upload", {
+        method: "POST",
+        body: form
+    });
+
+    alert(await res.text());
+}
+</script>
+
+</body>
+</html>
